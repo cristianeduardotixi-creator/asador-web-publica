@@ -2,6 +2,138 @@
 <html lang="es" class="scroll-smooth">
 <head>
 
+    <style>
+        /* === TEMA NAVIDEÑO ELEGANTE Y CONTROLADO === */
+        body.navidad-activa .navidad-capa {
+            display: block;
+        }
+        
+        body:not(.navidad-activa) .navidad-capa {
+            display: none;
+        }
+        
+        .navidad-nieve-fija {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
+            overflow: hidden;
+        }
+        
+        .copo-nieve {
+            position: absolute;
+            top: -16px;
+            color: rgba(255, 255, 255, 0.85);
+            font-family: Arial, sans-serif;
+            user-select: none;
+            pointer-events: none;
+            animation-name: caer-nieve;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5));
+        }
+        
+        @keyframes caer-nieve {
+            0% {
+                transform: translate3d(0, -10px, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate3d(35px, 105vh, 0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .guirnalda-luces {
+            position: fixed;
+            top: 76px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 4px;
+            pointer-events: none;
+            z-index: 25;
+        }
+        
+        .bombilla-navidad {
+            width: 7px;
+            height: 10px;
+            border-radius: 9999px;
+            animation: parpadeo-luz 2s infinite alternate ease-in-out;
+        }
+        
+        .bombilla-navidad:nth-child(4n+1) {
+            background: #fbbf24;
+            box-shadow: 0 0 10px #f59e0b, 0 0 4px #fbbf24;
+            animation-delay: 0s;
+        }
+        
+        .bombilla-navidad:nth-child(4n+2) {
+            background: #ef4444;
+            box-shadow: 0 0 10px #dc2626, 0 0 4px #ef4444;
+            animation-delay: 0.5s;
+        }
+        
+        .bombilla-navidad:nth-child(4n+3) {
+            background: #fef08a;
+            box-shadow: 0 0 10px #fde047, 0 0 4px #fef08a;
+            animation-delay: 1s;
+        }
+        
+        .bombilla-navidad:nth-child(4n) {
+            background: #fbbf24;
+            box-shadow: 0 0 10px #f59e0b, 0 0 4px #fbbf24;
+            animation-delay: 1.5s;
+        }
+        
+        @keyframes parpadeo-luz {
+            0% {
+                opacity: 0.3;
+                transform: scale(0.85);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.15);
+            }
+        }
+        
+        .gorrito-navidad-logo {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            width: 26px;
+            height: 22px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 30"><path d="M5 25 Q18 2 32 5 Q35 15 32 23 C22 25 10 26 5 25 Z" fill="%23dc2626"/><ellipse cx="32" cy="5" rx="3.5" ry="3.5" fill="%23ffffff"/><path d="M3 21 C12 21 24 21 34 22 C34 26 28 27 18 27 C8 27 3 26 3 21 Z" fill="%23ffffff"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: 50;
+            transform: rotate(-12deg);
+        }
+        
+        @media (min-width: 768px) {
+            .guirnalda-luces {
+                top: 80px;
+            }
+            .gorrito-navidad-logo {
+                width: 32px;
+                height: 26px;
+                top: -8px;
+                left: -8px;
+            }
+        }
+        </style>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S40D06BWCF"></script>
 <script>
