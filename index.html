@@ -1366,7 +1366,44 @@ if (menuBtn && mobileMenu) {
         });
     });
 }
+// Pon en false en enero para desactivar toda la Navidad al instante
+const MODO_NAVIDAD_ACTIVO = true;
 
+(function iniciarNavidad() {
+    if (!MODO_NAVIDAD_ACTIVO) {
+        document.body.classList.remove('navidad-activa');
+        return;
+    }
+
+    document.body.classList.add('navidad-activa');
+
+    const logoImg = document.querySelector('nav img, header img, .logo img');
+    const gorrito = document.getElementById('gorrito-navidad');
+    if (logoImg && gorrito) {
+        const parent = logoImg.parentElement;
+        if (parent) {
+            parent.style.position = 'relative';
+            parent.appendChild(gorrito);
+        }
+    }
+
+    const nieveContainer = document.getElementById('nieve-container');
+    if (nieveContainer) {
+        const esMovil = window.innerWidth < 768;
+        const cantidadCopos = esMovil ? 20 : 40;
+
+        for (let i = 0; i < cantidadCopos; i++) {
+            const copo = document.createElement('span');
+            copo.className = 'copo-nieve';
+            copo.textContent = i % 3 === 0 ? '❄' : i % 3 === 1 ? '•' : '❅';
+            copo.style.left = `${Math.random() * 100}%`;
+            copo.style.fontSize = `${esMovil ? 11 + Math.random() * 6 : 13 + Math.random() * 9}px`;
+            copo.style.animationDuration = `${6 + Math.random() * 8}s`;
+            copo.style.animationDelay = `${Math.random() * 6}s`;
+            nieveContainer.appendChild(copo);
+        }
+    }
+})();
 </script>
 
 <!-- CAPAS DECORACIÓN NAVIDEÑA -->
